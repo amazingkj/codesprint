@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ErrorBook — 에러코드 사전</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div>
+        <div class="title">ErrorBook</div>
+        <div class="subtitle">자동 수집된 에러코드 사전</div>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="count-badge"><span id="totalCount">-</span>개 코드</span>
+      <button class="btn ghost" type="button" data-export="api/export/csv" data-format="CSV">CSV</button>
+      <button class="btn ghost" type="button" data-export="api/export/html" data-format="HTML">HTML</button>
+      <button class="btn primary" type="button" data-export="api/export/word" data-format="Word">Word 다운로드</button>
+    </div>
+  </header>
+
+  <section class="filters">
+    <input id="search" type="search" placeholder="코드 / 메시지 / 출처로 검색..." autocomplete="off">
+    <select id="categoryFilter"><option value="">전체 카테고리</option></select>
+    <select id="moduleFilter"><option value="">전체 모듈</option></select>
+    <select id="statusFilter">
+      <option value="">전체 HTTP</option>
+      <option value="2">2xx 성공</option>
+      <option value="4">4xx 클라이언트</option>
+      <option value="5">5xx 서버</option>
+    </select>
+    <select id="viewMode">
+      <option value="group">모듈별 그룹</option>
+      <option value="flat">전체 한 줄로</option>
+    </select>
+    <button id="resetBtn" class="btn ghost">초기화</button>
+    <span class="kbd-hint"><kbd>/</kbd> 검색 · <kbd>Esc</kbd> 초기화</span>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="table-wrap">
+    <table id="grid">
+      <thead>
+        <tr>
+          <th class="col-no">No.</th>
+          <th class="col-code">코드</th>
+          <th class="col-http">HTTP</th>
+          <th class="col-cat">카테고리</th>
+          <th class="col-mod">모듈</th>
+          <th class="col-msg">메시지</th>
+          <th class="col-src">출처</th>
+        </tr>
+      </thead>
+      <tbody id="rows">
+        <tr class="empty"><td colspan="7">로딩 중...</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="foot">
+    <span>ErrorBook · classpath 자동 스캔 · <span id="visibleCount">0</span>건 표시</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="dedupeModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dedupeTitle">
+      <div class="modal-head">
+        <h3 id="dedupeTitle">중복 코드 처리</h3>
+        <button type="button" class="modal-close" id="dedupeClose" aria-label="닫기">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          같은 (코드, 메시지) 쌍이 <strong id="dedupeCount">0</strong>건 발견되었습니다.<br>
+          <span class="modal-hint" id="dedupeFormatHint">문서로 어떻게 내보낼까요?</span>
+        </p>
+        <label class="radio-card">
+          <input type="radio" name="dedupeChoice" value="true" checked>
+          <div>
+            <div class="radio-title">합치기 <span class="radio-tag">권장</span></div>
+            <div class="radio-desc">중복은 한 줄로 묶고 출처(클래스)만 함께 표기합니다.</div>
+          </div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="dedupeChoice" value="false">
+          <div>
+            <div class="radio-title">그대로 가져가기</div>
+            <div class="radio-desc">정의된 클래스마다 한 줄씩 그대로 내보냅니다.</div>
+          </div>
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn ghost" id="dedupeCancel">취소</button>
+        <button type="button" class="btn primary" id="dedupeConfirm">다운로드</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
