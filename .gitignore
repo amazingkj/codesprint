@@ -1,0 +1,30 @@
+# Maven build output
+target/
+**/target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Claude Code
+.claude/
+
+# Logs
+*.log
+
+# Generated export artifacts (root-level test downloads)
+/error-book.csv
+/error-book.doc
+/error-book.html
+/error-book*.csv
+/error-book*.html
+/error-book*.doc
+/error-book\ */
+
+# Sample / generated output directory
+output/
+
+# OS
+.DS_Store
+Thumbs.db
